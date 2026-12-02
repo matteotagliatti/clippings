@@ -1,0 +1,9 @@
+{
+  "short_name": "Clippings",
+  "name": "Clippings",
+  "icons": [{ "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any" }],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff"
+}
