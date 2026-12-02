@@ -11,10 +11,17 @@ Built with Vite, React, TanStack Start / Router / Query / Store, Tailwind v4 and
 ```sh
 npm install
 npm run dev        # http://localhost:3000
-npm run build && npm run preview   # production build
+npm run build && npm start   # production server on :3000
 npm run typecheck
 npm run lint
 ```
+
+### Deploy
+
+The [Nitro](https://nitro.build) Vite plugin turns the build into a
+deployable server. On Vercel it auto-detects the platform and emits
+`.vercel/output`: import the repo, leave the framework preset on **Other**,
+and keep the default build command (`npm run build`). No `vercel.json` needed.
 
 ### Optional environment
 
