@@ -1,11 +1,17 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useMemo } from "react"
+import { toast } from "sonner"
 import { BookActions } from "@/components/book/book-actions"
 import { HighlightCard } from "@/components/book/highlight-card"
 import { BookCover } from "@/components/book-cover"
 import { SearchInput } from "@/components/search-input"
 import { Button } from "@/components/ui/button"
-import { useBook, useBooks } from "@/lib/library-store"
+import {
+  deleteHighlight,
+  setLibrary,
+  useBook,
+  useBooks,
+} from "@/lib/library-store"
 import { pluralize } from "@/lib/text"
 
 export const Route = createFileRoute("/_app/books/$bookId")({
@@ -46,6 +52,28 @@ function BookPage() {
   const position = books.findIndex((b) => b.id === book.id)
   const prev = position > 0 ? books[position - 1] : undefined
   const next = books.at(position + 1)
+
+  const handleDelete = (highlightId: string) => {
+    const wasLast = book.highlights.length === 1
+    const previous = deleteHighlight(book.id, highlightId)
+    if (!previous) return
+    // The book is gone with its last highlight: go back to the library.
+    if (wasLast) void navigate({ to: "/" })
+    toast("Highlight deleted", {
+      duration: 8000,
+      description: wasLast
+        ? `“${book.title}” had no other highlights.`
+        : undefined,
+      action: {
+        label: "Undo",
+        onClick: () => {
+          setLibrary(previous)
+          if (wasLast)
+            void navigate({ to: "/books/$bookId", params: { bookId: book.id } })
+        },
+      },
+    })
+  }
 
   return (
     <main className="grid grid-cols-1 gap-4 px-4 pb-4 lg:grid-cols-3 2xl:grid-cols-4">
@@ -124,6 +152,7 @@ function BookPage() {
             content={h.content}
             bookTitle={book.title}
             query={q}
+            onDelete={() => handleDelete(h.id)}
           />
         ))}
         {highlights.length === 0 && (

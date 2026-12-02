@@ -56,6 +56,28 @@ export function setLibrary(library: Library) {
   }
 }
 
+/**
+ * Removes one highlight (and its book, if it was the last one). Returns the
+ * library as it was before, so the caller can offer an undo.
+ */
+export function deleteHighlight(
+  bookId: string,
+  highlightId: string
+): Library | null {
+  const previous = libraryStore.state.library
+  if (!previous) return null
+
+  const books = previous.books.flatMap((book) => {
+    if (book.id !== bookId) return [book]
+    const highlights = book.highlights.filter((h) => h.id !== highlightId)
+    return highlights.length > 0 ? [{ ...book, highlights }] : []
+  })
+
+  if (books.length === 0) dismissLibrary()
+  else setLibrary({ ...previous, books })
+  return previous
+}
+
 export function dismissLibrary() {
   libraryStore.setState((s) => ({ ...s, library: null }))
   localStorage.removeItem(STORAGE_KEY)

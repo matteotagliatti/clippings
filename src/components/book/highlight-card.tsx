@@ -1,4 +1,4 @@
-import { CheckIcon, CopyIcon, Share2Icon } from "lucide-react"
+import { CheckIcon, CopyIcon, Share2Icon, Trash2Icon } from "lucide-react"
 import { useEffect, useState, useSyncExternalStore } from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -34,11 +34,13 @@ export function HighlightCard({
   content,
   bookTitle,
   query,
+  onDelete,
 }: {
   number: number
   content: string
   bookTitle: string
   query: string
+  onDelete: () => void
 }) {
   const text = cleanHighlight(content)
   const [copied, setCopied] = useState(false)
@@ -116,6 +118,20 @@ export function HighlightCard({
               </Button>
             </TooltipTrigger>
             <TooltipContent>Copy</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Delete highlight"
+                onClick={onDelete}
+                className="hover:bg-background hover:text-destructive"
+              >
+                <Trash2Icon />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Delete</TooltipContent>
           </Tooltip>
         </div>
       </footer>
